@@ -1,0 +1,25 @@
+# CVE-2024-34359 - side-by-side END-TO-END reproduction.
+#
+#   docker compose up --build
+#
+# Each container runs the *full attack chain* against one version of
+# llama-cpp-python: download a real model -> poison its chat_template ->
+# load it with Llama().create_chat_completion() (exploit_e2e.py).
+#   * vulnerable (0.2.71) -> the SSTI payload achieves RCE
+#   * patched    (0.2.72) -> the Jinja2 sandbox raises SecurityError
+services:
+  vulnerable:
+    build:
+      context: .
+      args:
+        LLAMA_VERSION: "0.2.71"
+    image: cve-2024-34359-vulnerable
+    container_name: cve-2024-34359-vulnerable
+
+  patched:
+    build:
+      context: .
+      args:
+        LLAMA_VERSION: "0.2.72"
+    image: cve-2024-34359-patched
+    container_name: cve-2024-34359-patched
