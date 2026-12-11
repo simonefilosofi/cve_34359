@@ -1,0 +1,6 @@
+# Local reproduction artifacts - never needed inside the image
+.venv_*
+*.gguf
+__pycache__/
+*.pyc
+.DS_Store
